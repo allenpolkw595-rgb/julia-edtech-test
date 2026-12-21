@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Julia EdTech · Проверка доступа</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4ed;color:#172e42;font:18px/1.5 system-ui;display:grid;place-items:center;min-height:100svh;padding:20px}main{width:min(100%,600px);background:white;padding:clamp(24px,6vw,58px);border-radius:28px;box-shadow:0 12px 50px #1730470b}header{font-size:24px;letter-spacing:-1px}svg{vertical-align:middle;margin-right:8px}h1{font-size:clamp(32px,6vw,48px);line-height:1.1;letter-spacing:-1px;margin:48px 0 20px}p{color:#516374}button{background:#172e42;color:white;font:inherit;border:0;border-radius:14px;padding:14px 20px;width:100%;cursor:pointer}button:focus-visible{outline:4px solid #d89753}output{display:block;color:#12654d;margin:24px 0;font-weight:600}small{color:#586978}
+</style>
+<main><header><svg width="42" height="44" viewBox="0 0 42 44" aria-hidden="true"><path fill="#405f76" d="M1 38V24L18 15V30Z"/><path fill="#172e42" d="M21 29V10L40 1V20Z"/><path fill="#d2b798" d="M4 41L40 24Q39 41 25 41Z"/></svg>Julia <b>EdTech</b></header>
+<h1>Страница открылась!</h1><p>Теперь проверим, проходит ли ещё один запрос с этого устройства.</p>
+<output id="result" aria-live="polite"></output><button id="test">Проверить соединение</button><p><small>Проверка доступа · GitHub Pages</small></p></main>
+<script>
+const out=document.querySelector('output'),btn=document.querySelector('button');
+btn.onclick=async()=>{
+if(location.protocol!=='https:'){out.textContent='Для проверки откройте страницу по HTTPS.';return}
+btn.disabled=true;out.textContent='Проверяем…';
+const start=performance.now(),ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
+try{const r=await fetch('./index.html?t='+Date.now(),{cache:'no-store',signal:ctrl.signal});if(!r.ok||!(await r.text()).includes(document.title))throw Error();out.textContent='✓ HTTPS работает · '+Math.round(performance.now()-start)+' мс'}
+catch{out.textContent='Повторный запрос не прошёл. Попробуйте другую сеть.'}
+finally{clearTimeout(timer);btn.disabled=false;btn.textContent='Проверить ещё раз'}
+}
+</script></html>
