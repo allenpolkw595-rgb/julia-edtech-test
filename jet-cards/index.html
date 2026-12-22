@@ -1,0 +1,88 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Julia EdTech · Доступ к информации</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:570px;padding:18px 16px 48px;background:#f8f6f1;color:#182f43;font:16px/1.4 system-ui}header,.row,.line,summary{display:flex;align-items:center;justify-content:space-between;gap:8px}header b{font-size:20px;letter-spacing:-.7px}svg{vertical-align:middle;margin-right:6px}small,.hint{color:#536470;font-size:14px}small{font-weight:600}h1{font-size:clamp(23px,6vw,29px);letter-spacing:-.7px;line-height:1.15;margin:23px 0 16px}button,summary{font:inherit;font-weight:550;cursor:pointer;color:inherit;min-height:44px}button{border:1px solid #d5dad9;background:white;border-radius:12px;padding:9px 11px;touch-action:manipulation}button:disabled{opacity:.52;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid #bb7636}nav,.cards{display:grid;grid-template-columns:1fr 1fr;gap:7px}nav{background:#e8e6e0;padding:4px;border-radius:15px;gap:3px}nav button{background:none;border:none;padding:6px;font-size:15px}nav button[aria-pressed=true],.primary{background:#182f43;color:white}.meter{display:flex;gap:4px;margin:6px 0 12px}.meter i{height:5px;border-radius:4px;flex:1;background:#dddeda}.meter .done{background:#33776a}.plain{background:none;border:0;padding:4px;color:#375865;font-size:14px}.card{position:relative;display:flex;align-items:stretch;background:white;border:1px solid #d8dcd9;border-radius:13px;overflow:hidden}.card button{text-align:left;flex:1;background:transparent;border:0;padding:11px 3px 11px 10px;font-size:14px;min-width:0;overflow-wrap:break-word}.card:focus-within{outline:2px solid #37806c}.handle{touch-action:none;user-select:none;display:grid;place-items:center;cursor:grab;width:27px;color:#677988;font-size:22px}.on,.card.on,.hot{background:#e2f1e9;border-color:#227563;box-shadow:inset 0 0 0 1px #227563}.target{display:flex;align-items:center;text-align:left;width:100%;margin:7px 0;gap:8px;padding:11px 12px;font-size:15px}.target b{margin-left:auto;background:#edf0ef;border-radius:8px;padding:3px 8px;font-size:14px}.target span{font-size:18px;color:#346c60}.primary{width:100%;margin-top:12px;min-height:48px}.hero{background:#19344a;color:white;border-radius:18px;padding:22px;margin-bottom:16px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:25px}.hero small{color:#e4cc9d;letter-spacing:1px}.hero strong{font-size:23px;line-height:1.24}.hint{margin:8px 0 13px}.line button{flex:1}.entry{margin:8px 0;border-radius:12px;padding:13px;background:white;border:1px solid #dadeda}.bad{border-color:#cf9885;background:#fff2eb}.good{color:#186154}.wrong{color:#933922}summary{font-size:15px}summary:after{content:'▷'}details[open] summary:after{content:'▽'}details{margin-top:9px;border-bottom:1px solid #dcdedb}#ghost{position:fixed;pointer-events:none;background:#182f43;color:white;font-size:14px;width:175px;padding:10px;border-radius:10px;transform:translate(-50%,-115%);z-index:5;box-shadow:0 6px 15px #132f4440}h2{font-size:21px;margin:14px 0 6px}p{margin:10px 0}footer{margin-top:20px;text-align:center;font-size:13px;color:#586875} @media(max-width:365px){body{padding:12px}.target{font-size:14px}.card button{font-size:13px}.handle{width:23px}}
+
+body{padding:10px 14px max(16px,env(safe-area-inset-bottom))}h1{font-size:clamp(20px,5vw,25px);margin:7px 0 12px}
+#full{display:flex;align-items:center;font-size:13px;gap:4px}#full svg{margin:0}
+details{margin:0}summary{font-size:14px}.card{min-height:68px}.card button{line-height:1.28;padding:8px 0 8px 9px}.handle{width:30px}
+.placed:not(.on){background:#edf1ed;border-color:#cddcd7}.badge{display:block;color:#2d665d;font-size:12px;font-weight:600;min-height:16px;margin-bottom:3px}
+.card.on .badge{color:#174a3c}.dock{background:#f8f6f1;padding:3px 0 max(4px,env(safe-area-inset-bottom));z-index:2}
+.target{margin:5px 0;padding:7px 11px}.hint{font-size:13px;margin:4px 0 8px}.meter{margin:0 0 9px}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.cards .card{min-width:0}
+@media(min-height:580px){.dock{position:sticky;bottom:0}}
+@media(max-height:740px){body{padding-top:4px}h1{margin:2px 0 7px}.card{min-height:62px}.badge{margin:0}.target{margin:3px 0}}
+@media(max-width:350px){.handle{width:21px}.card button{font-size:13px;padding-left:6px}body{padding-inline:9px}}
+html.focus h1,html.focus footer,html.focus details{display:none}html.focus header{margin-bottom:6px}html:fullscreen{background:#f8f6f1;overflow:auto}
+</style>
+<header><b><svg width="28" height="32" viewBox="0 0 42 44" aria-hidden="true"><path fill="#405f76" d="M1 38V24L18 15V30Z"/><path fill="#172e42" d="M21 29V10L40 1V20Z"/><path fill="#c6a378" d="M4 41L40 24Q39 41 25 41Z"/></svg>Julia EdTech</b><button id="full" class="plain" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8V2H8 M12 2H18V8 M18 12V18H12 M8 18H2V12"/></svg><span>На весь экран</span></button></header>
+<h1>Кому доступна информация?</h1>
+<nav><button data-mode="0">Все карточки</button><button data-mode="1">По одной</button></nav>
+<details><summary>Правила компании</summary><p>Публичные сведения доступны всем. Внутренние материалы предназначены для сотрудников. Конфиденциальные данные доступны только тем, кому они нужны для работы.</p></details>
+<main id="app"></main><footer>JET Interactive · Общий прогресс для обоих режимов</footer><div id="ghost" hidden></div>
+<script>
+const names=['Публичная','Внутренняя','Конфиденциальная'],items=['Паспортные данные клиента','Адрес официального сайта','Служебное расписание смен','Пароль от рабочей системы','Опубликованный пресс-релиз','Внутренний финансовый отчёт'],key=[2,0,1,2,0,1],fresh=()=>({a:Array(6).fill(null),i:0,pick:null,review:false,result:false,undo:[]});
+let mode=0,s=fresh(),drag=null;
+const storageKey='jet.interactive.mode.v2';
+try{mode=localStorage.getItem(storageKey)==='1'?1:0}catch{}
+const root=document.documentElement,full=document.querySelector('#full');
+function focusMode(on,compact=false){
+root.classList.toggle('focus',on);full.setAttribute('aria-pressed',String(on));
+full.querySelector('span').textContent=on?(compact?'Обычный вид':'Выйти'):'На весь экран';
+window.scrollTo(0,0)
+}
+full.onclick=async()=>{
+if(document.fullscreenElement){await document.exitFullscreen();return}
+if(root.classList.contains('focus')){focusMode(false);return}
+try{await root.requestFullscreen();focusMode(true)}catch{focusMode(true,true)}
+};
+document.addEventListener('fullscreenchange',()=>focusMode(!!document.fullscreenElement));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement)focusMode(false)});
+
+const app=document.querySelector('#app'),ghost=document.querySelector('#ghost'),count=()=>s.a.filter(x=>x!==null).length,score=()=>s.a.filter((x,i)=>x===key[i]).length;
+function assign(i,k){if(s.a[i]!==k)s.undo.push([i,s.a[i]]);s.a[i]=k;s.pick=null;if(mode){const next=s.a.findIndex((v,j)=>j>i&&v===null);s.i=next>=0?next:s.a.includes(null)?s.a.indexOf(null):i}if(count()===6)s.review=true}
+function draw(){
+document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',mode===i));
+const n=count(),selected=mode?s.a[s.i]:s.pick===null?null:s.a[s.pick];
+let h='<div class="row"><small aria-live="polite">Распределено '+n+' из 6</small><button class="plain" data-act="reset">Начать заново</button></div><div class="meter">'+s.a.map((k,i)=>'<i class="'+(k!==null?'done':'')+'"></i>').join('')+'</div>';
+if(s.review){
+h+=s.result?'<h2 role="status">'+score()+' из 6 верно</h2><p>'+(score()===6?'Все данные распределены верно.':score()<3?'Повторите правила компании и попробуйте ещё раз.':'Сравните отмеченные ответы с правилами компании.')+'</p>':'<h2>Проверьте свой выбор</h2>';
+h+=items.map((v,i)=>{let ok=key[i]===s.a[i];return '<div class="entry '+(s.result&&!ok?'bad':'')+'"><strong>'+v+'</strong><div class="row"><span class="'+(s.result?(ok?'good':'wrong'):'')+'">'+(s.result?(ok?'✓ ':'✕ '):'')+(names[s.a[i]]||'Без ответа')+'</span><button class="plain" data-edit="'+i+'">Изменить</button></div></div>'}).join('');
+if(!s.result&&n===6)h+='<button class="primary" data-act="check">Проверить ответы</button>';
+h+='<button class="plain" data-act="back">← К карточкам</button>'
+}else{
+if(!mode){
+h+='<p class="hint">'+(n?'Выберите карточку, чтобы изменить категорию.':'Коснитесь карточки и категории или тяните за ⠿.')+'</p><div class="cards">'+items.map((v,i)=>`<div class="card ${s.pick===i?'on':''} ${s.a[i]===null?'':'placed'}"><button data-pick="${i}" aria-pressed="${s.pick===i}"><span class="badge">${s.a[i]===null?'0'+(i+1):'✓ '+['Публичная','Внутренняя','Конфиденц.'][s.a[i]]}</span>${v}</button><span class="handle" aria-hidden="true" data-drag="${i}">⠿</span></div>`).join('')+'</div>';
+}else h+='<div class="hero"><small>КАРТОЧКА '+(s.i+1)+' / 6</small><strong>'+items[s.i]+'</strong></div>';
+h+='<div class="dock"><p class="hint" aria-live="polite">'+(mode?'Выберите категорию для этой карточки':s.pick===null?'Категории · выберите карточку выше':'Карточка '+(s.pick+1)+' · выберите категорию')+'</p>';
+h+=names.map((k,i)=>'<button class="target '+(selected===i?'on':'')+'" data-cat="'+i+'" '+(!mode&&s.pick===null?'aria-disabled="true"':'')+'><span>'+(selected===i?'✓':'◇')+'</span>'+k+'<b>'+s.a.filter(x=>x===i).length+'</b></button>').join('');
+if(mode)h+='<div class="line"><button data-act="prev" '+(!s.i?'disabled':'')+'>← Назад</button><button data-act="next" '+(s.i===5?'disabled':'')+'>Далее →</button></div>';
+h+='<div class="row"><button class="plain" data-act="undo" '+(!s.undo.length?'disabled':'')+'>↶ Отменить</button><button class="plain" data-act="review">Мои ответы ('+n+')</button></div>';
+h+='</div>';if(n===6)h+='<button class="primary" data-act="review">К проверке</button>'
+}
+app.innerHTML=h;
+if(!s.review&&count()===6)app.querySelector('.hint').textContent='Все карточки распределены. Можно изменить ответ.'
+}
+document.addEventListener('click',e=>{
+const b=e.target.closest('button');if(!b||b.disabled||b===full||drag)return;const d=b.dataset;
+if('mode'in d){if(mode===+d.mode)return;
+mode=+d.mode;try{localStorage.setItem(storageKey,String(mode))}catch{}
+if(mode){s.i=s.pick??(s.a.indexOf(null)>=0?s.a.indexOf(null):s.i);s.pick=null}
+else s.pick=s.i}
+if('pick'in d)s.pick=s.pick===+d.pick?null:+d.pick;
+if('cat'in d){if(!mode&&s.pick===null)return;assign(mode?s.i:s.pick,+d.cat)}
+if('edit'in d){const i=+d.edit;s.result=s.review=false;s.i=i;s.pick=mode?null:i}
+switch(d.act){
+case 'prev':s.i--;break;case 'next':s.i++;break;
+case 'reset':if(count()&&!confirm('Сбросить ответы в обоих режимах?'))return;s=fresh();break;
+case 'undo':{const [i,v]=s.undo.pop();s.i=i;s.a[i]=v;s.pick=null;break}
+case 'check':s.result=true;break;case 'back':s.review=s.result=false;break;case 'review':s.review=true;break}
+draw();if(!s.review&&'pick'in d){app.querySelector('.dock')?.scrollIntoView({block:'nearest'})}
+if(s.review||'edit'in d||'mode'in d||d.act==='back')window.scrollTo(0,0)
+});
+function target(e){return document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-cat]')}
+function hover(e){const t=target(e);document.querySelectorAll('.target').forEach(b=>b.classList.toggle('hot',b===t));ghost.style.left=Math.max(90,Math.min(innerWidth-90,e.clientX))+'px';ghost.style.top=e.clientY+'px'}
+app.onpointerdown=e=>{if(!e.target.matches('[data-drag]')||drag)return;e.preventDefault();drag={id:e.pointerId,i:+e.target.dataset.drag};app.setPointerCapture(e.pointerId);ghost.textContent=items[drag.i];ghost.hidden=false;hover(e)};
+app.onpointermove=e=>{if(drag?.id===e.pointerId)hover(e)};
+app.onpointerup=app.onpointercancel=app.onlostpointercapture=e=>{if(drag?.id!==e.pointerId)return;const t=target(e);if(e.type==='pointerup'&&t)assign(drag.i,+t.dataset.cat);else s.pick=drag.i;drag=null;ghost.hidden=true;draw()};
+draw()
+</script></html>
