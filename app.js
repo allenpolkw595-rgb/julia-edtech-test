@@ -11,7 +11,7 @@ for(const audio of players)audio.onplay=()=>{
 function discoverVoice(){
   voice=synth.getVoices().find(v=>v.localService && /^ru[-_]RU$/i.test(v.lang) && /^Microsoft Irina( |$)/i.test(v.name))
   irina.hidden=!voice
-  if(voice)el('availability').textContent='Плагин Moodle Read aloud · Русский голос — Ирина.'
+  el('availability').textContent=voice?'Плагин Moodle Read aloud · Русский голос — Ирина.':'Голос Microsoft Irina для Read aloud недоступен в этом браузере. Ниже можно послушать обе записи JET Audio.'
 }
 if(synth && window.SpeechSynthesisUtterance){
   synth.addEventListener('voiceschanged',discoverVoice)
@@ -77,3 +77,78 @@ el('save').onclick=()=>{
 if(!selected)return msg.textContent='Сначала выделите слова в книге.'
 if(notes.some(n=>n.a<selected.b&&n.b>selected.a))return msg.textContent='Здесь уже есть заметка. Выберите другой фрагмент.'
 notes.push({...selected,style,text:comment.value.trim()});notes.sort((x,y)=>x.a-y.a);selected=null;comment.value='';render();msg.textContent='Готово! Нажмите на отмеченный текст, чтобы найти заметку.'}
+
+// Keep the selected text and the note controls together on narrow screens.
+const narrow=matchMedia('(max-width: 800px)')
+const sheet=document.createElement('dialog')
+document.body.append(sheet)
+sheet.setAttribute('aria-label','Новая заметка')
+const noteCSS=add(document.head,'style',`
+#quickNote{position:fixed;z-index:1000;right:5vw;box-shadow:0 3px 14px #172c4040;min-height:44px}
+#quickNote[hidden],#notes [hidden]{display:none}
+dialog[aria-label="Новая заметка"]{border:0;border-radius:16px;padding:18px;width:min(92vw,440px);max-height:85dvh;color:#172c40;font:16px/1.5 "Noto Sans",system-ui;overflow:auto}
+dialog::backdrop{background:#172c404d}
+dialog #msg{border-left:3px solid #9db4ca;padding:6px 10px;max-height:16dvh;overflow:auto;margin:0 0 12px}
+dialog #save{width:100%;margin-bottom:8px}
+dialog .cancelNote{background:#e9eef4;color:#172c40;width:100%}
+@media(max-width:800px){#notes .stage{gap:10px}#notes .card h3{margin:12px 0}#notes .card{padding:16px}#notes .card small{display:none}#notes .stage>div:nth-child(2)>h3,#notes .stage>div:nth-child(2)>p:not(#msg){display:none}}
+`)
+const quick=add(document.body,'button','＋ В заметки',openNote)
+quick.id='quickNote'
+quick.hidden=true
+const formHost=el('save').parentElement
+const controlsNote=[el('colors'),comment,el('save'),msg]
+const inlineHint=add(book.parentElement,'p','Выделите фразу и нажмите «＋ В заметки».')
+inlineHint.className='muted'
+book.before(inlineHint)
+const cancelNote=add(sheet,'button','Отмена',()=>sheet.close())
+cancelNote.className='cancelNote'
+function layoutNote(){
+  inlineHint.hidden=!narrow.matches
+  if(!narrow.matches && sheet.open)sheet.close()
+  if(sheet.open)return
+  for(const item of controlsNote)item.hidden=narrow.matches && item!==msg
+  if(!narrow.matches)quick.hidden=true
+  if(narrow.matches && !selected)msg.textContent='Заметки видны только вам до обновления страницы.'
+}
+function placeQuick(){
+  if(!narrow.matches || sheet.open || !selected){quick.hidden=true;return}
+  const rect=book.getBoundingClientRect()
+  if(rect.bottom<0 || rect.top>innerHeight){quick.hidden=true;return}
+  const sel=getSelection()
+  const range=sel.rangeCount && !sel.isCollapsed && book.contains(sel.anchorNode)?sel.getRangeAt(0):null
+  const area=range?range.getBoundingClientRect():rect
+  const y=area.bottom+48
+  quick.style.top=(y+64<innerHeight?Math.max(14,y):Math.max(14,area.top-96))+'px'
+  quick.hidden=false
+}
+function openNote(){
+  if(selected)msg.textContent='«'+original.slice(selected.a,selected.b)+'»'
+  if(!selected || sheet.open)return
+  quick.hidden=true
+  for(const item of [msg,el('colors'),comment,el('save')]){item.hidden=false;sheet.insertBefore(item,cancelNote)}
+  sheet.showModal()
+  getSelection().removeAllRanges()
+}
+sheet.addEventListener('close',()=>{
+  for(const item of controlsNote)formHost.insertBefore(item,el('list'))
+  selected=null
+  comment.value=''
+  const status=msg.textContent
+  layoutNote()
+  if(status.startsWith('Готово!'))msg.textContent=status
+})
+el('save').addEventListener('click',()=>{if(sheet.open && !selected)sheet.close()})
+document.addEventListener('selectionchange',()=>{
+  if(sheet.open||!narrow.matches)return
+  const sel=getSelection()
+  if(sel.isCollapsed || !book.contains(sel.anchorNode)||!book.contains(sel.focusNode)){
+    quick.hidden=true
+    return
+  }
+  if(selected){msg.textContent='Заметки видны только вам до обновления страницы.';placeQuick()}
+})
+quick.addEventListener('pointerdown',e=>{e.preventDefault();if(selected)msg.textContent='«'+original.slice(selected.a,selected.b)+'»'})
+document.addEventListener('scroll',()=>{if(!quick.hidden)placeQuick()},{passive:true})
+narrow.addEventListener('change',layoutNote)
+layoutNote()
