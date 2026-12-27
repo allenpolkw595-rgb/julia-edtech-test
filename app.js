@@ -1,35 +1,9 @@
 const el=id=>document.getElementById(id)
 function add(parent,tag,text='',click){let e=document.createElement(tag);e.textContent=text;if(click)e.onclick=click;parent.append(e);return e}
-const players=[el('sv'),el('dm')], synth=window.speechSynthesis, irina=el('irina')
-let voice=null, speaking=null
-function clearSpeech(){speaking=null;irina.textContent='▶ Послушать Ирину'}
-function stopSpeech(){if(speaking){clearSpeech(); synth.cancel()}}
-for(const audio of players)audio.onplay=()=>{
-  stopSpeech()
+const players=[el('ir'),el('sv'),el('dm')].filter(Boolean)
+for(const audio of players)audio.addEventListener('play',()=>{
   for(const other of players)if(other!==audio)other.pause()
-}
-function discoverVoice(){
-  voice=synth.getVoices().find(v=>v.localService && /^ru[-_]RU$/i.test(v.lang) && /^Microsoft Irina( |$)/i.test(v.name))
-  irina.hidden=!voice
-  el('availability').textContent=voice?'Плагин Moodle Read aloud · Русский голос — Ирина.':'Голос Microsoft Irina для Read aloud недоступен в этом браузере. Ниже можно послушать обе записи JET Audio.'
-}
-if(synth && window.SpeechSynthesisUtterance){
-  synth.addEventListener('voiceschanged',discoverVoice)
-  discoverVoice()
-  irina.onclick=()=>{
-    if(speaking)return stopSpeech()
-    if(!voice)return
-    players.forEach(a=>a.pause())
-    const u=new SpeechSynthesisUtterance(Array.from(el('passage').children,p=>p.textContent).join(' '))
-    u.voice=voice;u.lang=voice.lang;u.rate=1
-    u.onend=()=>{if(speaking===u)clearSpeech()}
-    u.onerror=()=>{if(speaking===u){clearSpeech();el('availability').textContent='Браузер не смог воспроизвести голос Ирины. Обе записи JET Audio доступны ниже.'}}
-    speaking=u
-    irina.textContent='■ Остановить Ирину'
-    synth.speak(u)
-  }
-  window.addEventListener('pagehide',stopSpeech)
-}
+})
 const controls=[
 ['Режим чтения',17,70,291,36,'В режиме «Текущая глава» плеер остановится в конце главы. Если выбрать всю книгу, он сам перелистнёт страницу и продолжит чтение.'],
 ['Предыдущая глава',63,159,34,36,'Вернитесь к предыдущей главе.'],
