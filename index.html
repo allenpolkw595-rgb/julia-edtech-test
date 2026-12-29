@@ -47,5 +47,48 @@ footer span{font-size:clamp(10px,2.95vw,16px);letter-spacing:.045em;white-space:
 Например, после занятия преподаватель сможет составить задание, по которому видно, научился ли студент применять новое правило.</div></div>
 <div><h3>Попробуйте сами</h3><p>Выделите несколько слов в тексте. Выберите цвет, зачеркните фразу или добавьте комментарий.</p><div class="tools" id="colors"></div><input id="comment" type="text" placeholder="Моя мысль на полях…" aria-label="Комментарий" maxlength="400"><button id="save">Добавить заметку</button><p class="muted" id="msg" role="status">Заметки видны только вам до обновления страницы.</p><div id="list"></div></div></div></section>
 <section id="projects"><small>04　/　JET Studio</small><h2>От текста до интерактивных заданий</h2><p>В JET Studio преподаватель может сам менять стили текста, выделять важные мысли и создавать интерактивные элементы — от учебных диалогов до заданий с перетаскиванием. Для этого не нужно знать CSS и HTML.</p><p>Другие мои проекты можно посмотреть в демокурсе.</p></section>
-<section id="demo"><h2>Теперь попробуйте обе роли</h2><p>Зайдите в демокурс как студент или преподаватель. На странице входа выберите карточку своей роли и скопируйте данные в форму.</p><a class="btn" href="https://desktop-ccf0oaa.tail48d85e.ts.net/" target="_blank" rel="noopener">Открыть Moodle ↗</a><a class="mobile-top" href="#top">Наверх ↑</a></section></main><footer><span lang="en">JULIA EDTECH · LEARNING · TECHNOLOGY · DESIGN</span><a href="#top">Наверх ↑</a></footer>
-<script src="app.js?v=17"></script></html>
+<section id="demo"><h2>Теперь попробуйте обе роли</h2><p>Зайдите в демокурс как студент или преподаватель. На странице входа выберите карточку своей роли и скопируйте данные в форму.</p><a class="btn" href="https://desktop-ccf0oaa.tail48d85e.ts.net/" target="_blank" rel="noopener">Открыть Moodle ↗</a><a class="mobile-top" href="#top">Наверх ↑</a></section></main><footer style="flex-wrap:wrap"><button id="jet-settings" type="button">Настройки аналитики</button><span lang="en">JULIA EDTECH · LEARNING · TECHNOLOGY · DESIGN</span><a href="#top">Наверх ↑</a></footer>
+<script src="app.js?v=17"></script><style>
+#jet-choice{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:500;width:min(560px,94vw);padding:16px 20px;box-sizing:border-box;color:#172c40;background:#fff;border:1px solid #ded9cf;border-radius:16px;box-shadow:0 6px 26px #172c4026;font:14px/1.5 "Noto Sans",system-ui,sans-serif;max-height:85dvh;overflow:auto}
+#jet-choice[hidden]{display:none}
+#jet-choice button,#jet-settings{background:#eeeae4;color:#172c40;padding:9px 14px;border:0;border-radius:9px;cursor:pointer;margin:8px 6px 0 0;font:inherit}
+#jet-choice button:hover,#jet-settings:hover{background:#172c40;color:white}
+#jet-choice a{text-decoration:underline}#jet-settings{font-size:13px}
+</style>
+<aside id="jet-choice" aria-label="Настройки аналитики" hidden>
+<strong>Поможете улучшить портфолио?</strong><br>
+С вашего разрешения Яндекс Метрика использует cookie и получает данные об устройстве, источнике визита и действиях на странице. Вебвизор отключён. Изменить выбор можно внизу страницы. <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener noreferrer">Политика Яндекса</a><br>
+<button type="button" id="jet-yes">Разрешить</button><button type="button" id="jet-no">Отказаться</button>
+</aside>
+<script>
+(()=>{
+const id=116251768,key='jet-metrika-v1',by=s=>document.getElementById(s),box=by('jet-choice');
+let ok=false;
+function init(){
+ if(ok||location.hostname!=='julia-edtech.ru')return;
+ ok=true;
+ window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};
+ window.ym.l=Date.now();
+ const s=document.createElement('script');s.async=true;s.src='https://mc.yandex.ru/metrika/tag.js?id='+id;document.head.appendChild(s);
+ window.ym(id,'init',{webvisor:false,clickmap:false,trackLinks:false,accurateTrackBounce:true});
+}
+function choice(yes){
+ try{localStorage.setItem(key,yes?'yes':'no')}catch{}
+ box.hidden=true;
+ if(yes)init();else if(ok)location.reload();
+}
+by('jet-yes').onclick=()=>choice(true);by('jet-no').onclick=()=>choice(false);
+by('jet-settings').onclick=()=>{box.hidden=false;by('jet-no').focus()};
+let saved;try{saved=localStorage.getItem(key)}catch{}
+if(saved==='yes')init();else if(saved!=='no')box.hidden=false;
+function mark(action){if(ok)window.ym(id,'params',{'Портфолио':{[action]:'Да'}})}
+for(const [el,label] of [['ir','Ирина'],['sv','Светлана'],['dm','Дмитрий']]){
+ by(el)?.addEventListener('playing',()=>mark('Аудио — '+label));
+}
+by('save')?.addEventListener('click',()=>mark('Заметки — нажато сохранение'));
+document.querySelector('#demo a.btn')?.addEventListener('click',()=>mark('Переход в Moodle'));
+for(const [hash,label] of [['#lk','Кабинет'],['#projects','JET Studio'],['#notes','JET Notes'],['#audio','JET Audio']]){
+ document.querySelectorAll('a[href="'+hash+'"]').forEach(a=>a.addEventListener('click',()=>mark('Переход — '+label)));
+}
+})();
+</script></html>
